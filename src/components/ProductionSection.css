@@ -1,0 +1,263 @@
+.production-layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.production-summary {
+  padding: clamp(1.35rem, 3vw, 2rem);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.production-summary__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.production-summary__period {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+
+.production-summary__role {
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.production-summary__badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--status-available-soft);
+  color: var(--status-available);
+}
+
+.production-summary__overview {
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+  max-width: 52rem;
+}
+
+.production-summary__grid {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.production-summary__label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.production-resp-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.6rem 1.25rem;
+}
+
+.production-resp-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.91rem;
+  color: var(--text-primary);
+}
+
+.production-resp-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Interactive Incident Lifecycle */
+.lifecycle-panel {
+  padding: clamp(1.35rem, 3vw, 2rem);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.lifecycle-panel__title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.lifecycle-panel__note {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.lifecycle-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+
+.lifecycle-step {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-main);
+  text-align: left;
+  transition:
+    border-color var(--duration-fast) var(--ease-editorial),
+    background-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
+}
+
+.lifecycle-step:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-1px);
+}
+
+.lifecycle-step.is-passed {
+  border-color: var(--border-strong);
+}
+
+.lifecycle-step.is-active {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.lifecycle-step__num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 0.18rem 0.45rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.lifecycle-step.is-active .lifecycle-step__num {
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.lifecycle-step__title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.lifecycle-rail {
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.lifecycle-rail__fill {
+  height: 100%;
+  background-color: var(--accent);
+  border-radius: var(--radius-pill);
+  transition: width var(--duration-base) var(--ease-editorial);
+}
+
+.lifecycle-detail {
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.lifecycle-detail__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.lifecycle-detail__badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.lifecycle-detail__title {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.lifecycle-detail__summary {
+  font-size: 0.95rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+.lifecycle-detail__list {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.lifecycle-detail__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.lifecycle-detail__marker {
+  margin-top: 0.55rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.lifecycle-detail__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-top: 0.5rem;
+}
+
+.lifecycle-detail__nav button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (min-width: 720px) {
+  .lifecycle-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .lifecycle-steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

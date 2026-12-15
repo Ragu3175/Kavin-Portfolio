@@ -1,0 +1,144 @@
+.journey-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.journey-timeline-card,
+.journey-languages-card {
+  padding: clamp(1.35rem, 3vw, 2rem);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.journey-card__heading {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.journey-timeline {
+  position: relative;
+  display: grid;
+  gap: 1.75rem;
+  padding-left: 1.5rem;
+}
+
+.journey-timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background-color: var(--border-strong);
+}
+
+.journey-item {
+  position: relative;
+}
+
+.journey-item__marker {
+  position: absolute;
+  left: -1.5rem;
+  top: 0.38rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: var(--bg-surface);
+  border: 2px solid var(--accent);
+}
+
+.journey-item__content {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.journey-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.journey-item__tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.journey-item__period {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.journey-item__title {
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 0.15rem;
+}
+
+.journey-item__org {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.journey-item__note {
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-top: 0.15rem;
+}
+
+/* Languages */
+.journey-languages__intro {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.languages-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.language-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-subtle);
+}
+
+.language-row__name {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.language-row__level {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 880px) {
+  .journey-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+  }
+}

@@ -1,0 +1,217 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.hero__content {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 38rem;
+}
+
+.hero__availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: fit-content;
+  padding: 0.35rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.hero__availability-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--status-available);
+}
+
+.hero__availability-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: var(--status-available);
+  animation: pulseRing 2.6s var(--ease-editorial) infinite;
+}
+
+.hero__name {
+  font-size: clamp(2.5rem, 5.5vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  color: var(--text-primary);
+}
+
+.hero__positioning {
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.hero__role-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.9rem;
+  padding-block: 0.25rem;
+}
+
+.hero__title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+}
+
+.hero__divider {
+  width: 1px;
+  height: 14px;
+  background-color: var(--border-strong);
+}
+
+.hero__tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.hero__tech-item {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.hero__intro {
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.4rem;
+}
+
+/* Right Portrait Frame — Exact aspect-ratio slot ready for a real photo */
+.hero__media {
+  width: 100%;
+  max-width: 360px;
+  justify-self: start;
+}
+
+.hero__portrait-frame {
+  margin: 0;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-subtle);
+}
+
+.hero__portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.hero__portrait-placeholder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  color: var(--text-secondary);
+}
+
+.hero__placeholder-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 36px 36px;
+  opacity: 0.55;
+  mask-image: radial-gradient(circle at center, black 35%, transparent 88%);
+}
+
+.hero__placeholder-core {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 0.65rem;
+  text-align: center;
+}
+
+.hero__placeholder-avatar {
+  width: 108px;
+  height: 108px;
+  color: var(--accent);
+}
+
+.hero__placeholder-monogram {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--text-primary);
+}
+
+.hero__placeholder-caption {
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
+}
+
+.hero__placeholder-meta {
+  position: absolute;
+  left: 1.15rem;
+  right: 1.15rem;
+  bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+  }
+
+  .hero__media {
+    max-width: 370px;
+    justify-self: end;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__divider {
+    display: none;
+  }
+
+  .hero__role-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

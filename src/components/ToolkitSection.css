@@ -1,0 +1,203 @@
+.toolkit-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.toolkit-map {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+.toolkit-group {
+  padding: 1.35rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.toolkit-group__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.toolkit-group__title {
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.toolkit-group__count {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.toolkit-group__desc {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.toolkit-subgroups {
+  display: grid;
+  gap: 1rem;
+  padding-top: 0.25rem;
+}
+
+.toolkit-subgroup {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.9rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-subtle);
+}
+
+.toolkit-subgroup__label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.toolkit-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.toolkit-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.45rem 0.78rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition:
+    border-color var(--duration-fast) var(--ease-editorial),
+    background-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
+}
+
+.toolkit-node:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-1px);
+}
+
+.toolkit-node__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--border-strong);
+  transition: background-color var(--duration-fast) var(--ease-editorial);
+}
+
+.toolkit-node.is-selected {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.toolkit-node.is-selected .toolkit-node__dot {
+  background-color: var(--accent);
+}
+
+/* Inspector Panel */
+.toolkit-inspector {
+  padding: 1.5rem;
+  display: grid;
+  gap: 0.95rem;
+  border-color: var(--accent-border);
+}
+
+.toolkit-inspector__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+
+.toolkit-inspector__badge {
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+.toolkit-inspector__name {
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.toolkit-inspector__summary {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.toolkit-inspector__context {
+  padding: 0.95rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.toolkit-inspector__context-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.toolkit-inspector__context-text {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.toolkit-inspector__meta {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.toolkit-inspector__meta strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+@media (min-width: 960px) {
+  .toolkit-layout {
+    grid-template-columns: minmax(0, 1.45fr) minmax(290px, 0.85fr);
+  }
+
+  .toolkit-inspector {
+    position: sticky;
+    top: calc(var(--nav-height) + 1.5rem);
+  }
+}

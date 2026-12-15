@@ -1,0 +1,332 @@
+.work-stack {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.case-study {
+  padding: clamp(1.35rem, 3vw, 2rem);
+}
+
+.case-study:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.case-study__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.case-study__title-block {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 40rem;
+}
+
+.case-study__eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.case-study__status {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+.case-study__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.case-study__tech-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.case-study__title {
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.case-study__desc {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.case-study__header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.case-study__chevron {
+  transition: transform var(--duration-base) var(--ease-editorial);
+}
+
+.case-study__chevron.is-rotated {
+  transform: rotate(180deg);
+}
+
+/* Collapse */
+.case-study__collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-slow) var(--ease-editorial);
+}
+
+.case-study__collapse.is-open {
+  grid-template-rows: 1fr;
+}
+
+.case-study__collapse-inner {
+  overflow: hidden;
+}
+
+.case-study__body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.case-study__narrative {
+  display: grid;
+  gap: 1.35rem;
+  align-content: start;
+}
+
+.case-study__block {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.case-study__subhead {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.case-study__text {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.case-study__features {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.case-study__feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.case-study__bullet {
+  margin-top: 0.56rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Architecture Panel */
+.case-study__arch {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-subtle);
+}
+
+.case-study__arch-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.case-study__arch-hint {
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
+}
+
+.arch-diagram {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.arch-node {
+  display: grid;
+  gap: 0.2rem;
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  transition:
+    border-color var(--duration-fast) var(--ease-editorial),
+    background-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
+}
+
+.arch-node:hover {
+  border-color: var(--accent-border);
+  transform: translateX(2px);
+}
+
+.arch-node.is-active {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.arch-node__layer {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.arch-node__title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.arch-connector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 1rem;
+  padding-block: 0.15rem;
+}
+
+.arch-connector__line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--border-strong);
+}
+
+.arch-connector__label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-tertiary);
+}
+
+.arch-inspector {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.arch-inspector__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.83rem;
+  color: var(--accent);
+}
+
+.arch-inspector__meta strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.arch-inspector__detail {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.case-study__link-note {
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
+}
+
+.case-study__link-note code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* Restrained Work in Progress Card */
+.work-wip {
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  border-style: dashed;
+  background-color: transparent;
+}
+
+.work-wip__left {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 38rem;
+}
+
+.work-wip__badge {
+  width: fit-content;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+}
+
+.work-wip__title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.work-wip__text {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 880px) {
+  .case-study__body {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 2.25rem;
+  }
+}

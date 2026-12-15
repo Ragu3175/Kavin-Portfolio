@@ -1,0 +1,92 @@
+:root,
+[data-theme='light'] {
+  /* Palette — Quiet Precision (Light) */
+  --bg-main: #f7f6f2;
+  --bg-surface: #ffffff;
+  --bg-subtle: #efede8;
+  --bg-elevated: #ffffff;
+  --text-primary: #202124;
+  --text-secondary: #777a80;
+  --text-tertiary: #95989e;
+  --border-subtle: #e7e5df;
+  --border-strong: #d4d1c9;
+  --accent: #647c99;
+  --accent-hover: #536984;
+  --accent-soft: rgba(100, 124, 153, 0.1);
+  --accent-border: rgba(100, 124, 153, 0.32);
+
+  /* Semantic states (restrained editorial tones) */
+  --status-available: #4e7a65;
+  --status-available-soft: rgba(78, 122, 101, 0.14);
+  --bar-default: #d6d3cb;
+  --bar-compare: #647c99;
+  --bar-swap: #3f556e;
+  --bar-pivot: #8d745a;
+  --bar-sorted: #4e7a65;
+
+  --shadow-subtle: 0 1px 2px rgba(32, 33, 36, 0.04), 0 4px 12px rgba(32, 33, 36, 0.03);
+  --shadow-card-hover: 0 6px 24px rgba(32, 33, 36, 0.06), 0 1px 3px rgba(32, 33, 36, 0.04);
+  --shadow-modal: 0 24px 60px rgba(32, 33, 36, 0.16);
+  --backdrop: rgba(32, 33, 36, 0.36);
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  /* Palette — Quiet Precision (Dark) */
+  --bg-main: #17191d;
+  --bg-surface: #202329;
+  --bg-subtle: #282c34;
+  --bg-elevated: #242830;
+  --text-primary: #f1f1ef;
+  --text-secondary: #a0a3aa;
+  --text-tertiary: #757982;
+  --border-subtle: #30343b;
+  --border-strong: #414650;
+  --accent: #8ca6c4;
+  --accent-hover: #a0b8d4;
+  --accent-soft: rgba(140, 166, 196, 0.12);
+  --accent-border: rgba(140, 166, 196, 0.34);
+
+  /* Semantic states */
+  --status-available: #70a389;
+  --status-available-soft: rgba(112, 163, 137, 0.16);
+  --bar-default: #393e47;
+  --bar-compare: #8ca6c4;
+  --bar-swap: #b4cbe4;
+  --bar-pivot: #b89d7d;
+  --bar-sorted: #70a389;
+
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.2), 0 6px 16px rgba(0, 0, 0, 0.18);
+  --shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.32), 0 2px 6px rgba(0, 0, 0, 0.2);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.55);
+  --backdrop: rgba(10, 12, 15, 0.65);
+
+  color-scheme: dark;
+}
+
+:root {
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Spacing & Layout */
+  --container-max: 1120px;
+  --container-pad: clamp(1.25rem, 4vw, 2.5rem);
+  --section-pad-y: clamp(4.5rem, 8vw, 7.25rem);
+  --nav-height: 68px;
+
+  /* Radii (used sparingly & consistently) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* Motion System (180-450ms deliberate curves) */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 180ms;
+  --duration-base: 280ms;
+  --duration-slow: 420ms;
+}
