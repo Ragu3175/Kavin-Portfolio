@@ -91,7 +91,7 @@ export const PROFILE_CONFIG = {
      * Drop a real portrait image in `public/` (e.g. `/kavin-portrait.jpg`)
      * and set `photoUrl: '/kavin-portrait.jpg'` to replace the placeholder seamlessly.
      */
-    photoUrl: null as string | null,
+    photoUrl: '/kavin-portrait.jpg' as string | null,
     photoAlt: 'Kavin Subramani portrait',
   },
 
