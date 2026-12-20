@@ -72,10 +72,32 @@ export const PORTFOLIO_SECTIONS: NavSectionItem[] = [
   { id: 'contact', number: '07', label: 'Contact', fullTitle: 'Get in Touch' },
 ];
 
+export interface ContactChannel {
+  value: string | null;
+  verified: boolean;
+}
+
+const UNVERIFIED_URL_PATTERNS = [
+  /^https?:\/\/(www\.)?linkedin\.com\/feed\/?$/i,
+  /^https?:\/\/(www\.)?github\.com\/?$/i,
+  /mysite\.com/i,
+];
+
+export function isVerifiedChannel(channel: ContactChannel): channel is { value: string; verified: true } {
+  if (!channel.verified || !channel.value) return false;
+  const trimmed = channel.value.trim();
+  if (!trimmed) return false;
+  return !UNVERIFIED_URL_PATTERNS.some((pattern) => pattern.test(trimmed));
+}
+
+export function getVerifiedContactValue(channel: ContactChannel): string | null {
+  return isVerifiedChannel(channel) ? channel.value.trim() : null;
+}
+
 /**
  * Centralized profile and external link configuration.
- * Replace `null` values below with verified URLs/paths when ready;
- * UI controls automatically adapt without creating broken links.
+ * Unverified or generic placeholder values (`verified: false`) are never
+ * rendered as active clickable links.
  */
 export const PROFILE_CONFIG = {
   identity: {
@@ -97,10 +119,30 @@ export const PROFILE_CONFIG = {
     photoAlt: 'Kavin Subramani portrait',
   },
 
+  contact: {
+    email: { value: 'kavinks8847@gmail.com', verified: true } satisfies ContactChannel,
+    phone: { value: '+8438318847', verified: false } satisfies ContactChannel,
+    linkedin: { value: 'https://www.linkedin.com/feed/', verified: false } satisfies ContactChannel,
+    github: { value: 'https://github.com/', verified: false } satisfies ContactChannel,
+    website: { value: 'mysite.com', verified: false } satisfies ContactChannel,
+  },
+
   links: {
-    email: null as string | null, // e.g. 'kavin@example.com'
-    githubUrl: null as string | null, // e.g. 'https://github.com/username'
-    linkedinUrl: null as string | null, // e.g. 'https://linkedin.com/in/username'
+    get email(): string | null {
+      return getVerifiedContactValue(PROFILE_CONFIG.contact.email);
+    },
+    get phone(): string | null {
+      return getVerifiedContactValue(PROFILE_CONFIG.contact.phone);
+    },
+    get githubUrl(): string | null {
+      return getVerifiedContactValue(PROFILE_CONFIG.contact.github);
+    },
+    get linkedinUrl(): string | null {
+      return getVerifiedContactValue(PROFILE_CONFIG.contact.linkedin);
+    },
+    get websiteUrl(): string | null {
+      return getVerifiedContactValue(PROFILE_CONFIG.contact.website);
+    },
     resumeUrl: null as string | null, // e.g. '/Kavin_Subramani_Resume.pdf'
     contactEndpoint: null as string | null, // Optional POST endpoint for contact form
   },

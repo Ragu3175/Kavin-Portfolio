@@ -26,7 +26,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
   if (!isOpen) return null;
 
-  const { identity, production, projects, toolkitGroups, toolkitItems, journey } = PROFILE_CONFIG;
+  const { identity, links, production, projects, toolkitGroups, toolkitItems, journey } = PROFILE_CONFIG;
 
   return (
     <div
@@ -79,7 +79,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               <h3 className="resume-sheet__name">{identity.name}</h3>
               <p className="resume-sheet__role">{identity.title}</p>
             </div>
-            <p className="resume-sheet__availability">{identity.availability}</p>
+            <p className="resume-sheet__availability">
+              {links.email ? `${links.email} · ` : ''}
+              {identity.availability}
+            </p>
           </header>
 
           <p className="resume-sheet__summary">{identity.shortIntro}</p>

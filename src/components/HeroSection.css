@@ -92,6 +92,16 @@
   border-radius: var(--radius-sm);
   background-color: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
+  transition:
+    background-color var(--duration-hover) var(--ease-interaction),
+    border-color var(--duration-hover) var(--ease-interaction),
+    color var(--duration-hover) var(--ease-interaction);
+}
+
+.hero__tech-item:hover {
+  background-color: var(--accent-soft);
+  border-color: var(--border-hover);
+  color: var(--text-primary);
 }
 
 .hero__tech-inline {
@@ -111,8 +121,43 @@
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.75rem;
   padding-top: 0.4rem;
+}
+
+.hero__social-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.hero__social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  transition:
+    color var(--duration-icon) var(--ease-interaction),
+    border-color var(--duration-icon) var(--ease-interaction),
+    background-color var(--duration-icon) var(--ease-interaction),
+    transform var(--duration-icon) var(--ease-interaction);
+}
+
+.hero__social-btn:hover {
+  color: var(--accent-primary);
+  border-color: var(--border-hover);
+  background-color: var(--surface-elevated);
+  transform: scale(1.06);
+}
+
+.hero__social-btn:active {
+  transform: scale(0.96);
 }
 
 /* Right Portrait Frame — Exact aspect-ratio slot ready for a real photo */
@@ -369,6 +414,20 @@
     min-height: 44px;
     padding: 0.62rem 1rem;
     font-size: 0.86rem;
+  }
+
+  .hero__social-btn {
+    width: 44px;
+    height: 44px;
+    background-color: rgba(18, 16, 32, 0.78);
+    border-color: rgba(196, 181, 253, 0.28);
+    color: #e5dff1;
+  }
+
+  .hero__social-btn:hover {
+    background-color: rgba(27, 23, 48, 0.92);
+    border-color: #a855f7;
+    color: #ffffff;
   }
 
   .hero__work-btn {

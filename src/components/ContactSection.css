@@ -28,41 +28,83 @@
   color: var(--text-secondary);
 }
 
-.channel-list {
+/* Four Uniform Contact Cards */
+.contact-cards-grid {
   display: grid;
+  grid-template-columns: 1fr;
   gap: 0.85rem;
 }
 
-.channel-item {
+.contact-card {
   display: flex;
-  align-items: flex-start;
-  gap: 0.85rem;
-  padding: 0.85rem 1rem;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 122px;
+  min-width: 0;
+  padding: 1rem 1.05rem;
   border-radius: var(--radius-md);
   background-color: var(--bg-main);
   border: 1px solid var(--border-subtle);
+  transition:
+    transform var(--duration-card) var(--ease-interaction),
+    border-color var(--duration-hover) var(--ease-interaction),
+    background-color var(--duration-hover) var(--ease-interaction),
+    box-shadow var(--duration-card) var(--ease-interaction);
 }
 
-.channel-item__icon {
+.contact-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.contact-card__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   border-radius: var(--radius-sm);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  color: var(--accent);
+  color: var(--text-secondary);
   flex-shrink: 0;
+  transition:
+    color var(--duration-icon) var(--ease-interaction),
+    border-color var(--duration-icon) var(--ease-interaction),
+    background-color var(--duration-icon) var(--ease-interaction),
+    transform var(--duration-icon) var(--ease-interaction);
 }
 
-.channel-item__body {
+.contact-card__arrow {
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+  transition:
+    color var(--duration-icon) var(--ease-interaction),
+    transform var(--duration-icon) var(--ease-interaction);
+}
+
+.contact-card__status {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.16rem 0.48rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.contact-card__body {
   display: grid;
-  gap: 0.15rem;
+  gap: 0.2rem;
   min-width: 0;
 }
 
-.channel-item__label {
+.contact-card__label {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   text-transform: uppercase;
@@ -70,35 +112,63 @@
   color: var(--text-tertiary);
 }
 
-.channel-item__link,
-.channel-item__action-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
+.contact-card__value {
   font-size: 0.92rem;
   font-weight: 500;
   color: var(--text-primary);
-  background: transparent;
-  border: none;
-  padding: 0;
-  text-align: left;
-  transition: color var(--duration-fast) var(--ease-editorial);
-}
-
-.channel-item__link:hover,
-.channel-item__action-link:hover {
-  color: var(--accent);
-}
-
-.channel-item__pending {
-  font-size: 0.84rem;
-  color: var(--text-secondary);
   overflow-wrap: anywhere;
 }
 
-.channel-item__pending code {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
+.contact-card__value--muted {
+  color: var(--text-secondary);
+}
+
+/* Interactive Verified Contact Cards */
+.contact-card--interactive:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-hover);
+  background-color: var(--surface-elevated);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.contact-card--interactive:hover .contact-card__icon {
+  color: var(--accent-primary);
+  border-color: var(--border-hover);
+  background-color: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.contact-card--interactive:hover .contact-card__arrow {
+  color: var(--accent-primary);
+  transform: translateX(3px);
+}
+
+.contact-card--interactive:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.contact-card--pending {
+  opacity: 0.88;
+}
+
+/* Resume Shortcut Bar */
+.contact-resume-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.contact-resume-bar__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
 }
 
 /* Form */
@@ -127,8 +197,8 @@
   color: var(--text-primary);
   font-size: 0.94rem;
   transition:
-    border-color var(--duration-fast) var(--ease-editorial),
-    background-color var(--duration-fast) var(--ease-editorial);
+    border-color var(--duration-hover) var(--ease-interaction),
+    background-color var(--duration-hover) var(--ease-interaction);
 }
 
 .form-field__input::placeholder {
@@ -136,7 +206,7 @@
 }
 
 .form-field__input:hover {
-  border-color: var(--border-strong);
+  border-color: var(--border-hover);
 }
 
 .form-field__input:focus {
@@ -189,8 +259,14 @@
   }
 }
 
-@media (min-width: 880px) {
+@media (min-width: 560px) {
+  .contact-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 920px) {
   .contact-grid {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }

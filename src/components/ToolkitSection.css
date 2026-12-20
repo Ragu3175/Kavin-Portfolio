@@ -90,18 +90,21 @@
   font-weight: 500;
   color: var(--text-primary);
   transition:
-    border-color 200ms var(--ease-editorial),
-    background-color 200ms var(--ease-editorial),
-    color 200ms var(--ease-editorial),
-    box-shadow 200ms var(--ease-editorial),
-    transform 200ms var(--ease-editorial);
+    border-color var(--duration-hover) var(--ease-interaction),
+    background-color var(--duration-hover) var(--ease-interaction),
+    color var(--duration-hover) var(--ease-interaction),
+    box-shadow var(--duration-hover) var(--ease-interaction),
+    transform var(--duration-icon) var(--ease-interaction);
 }
 
 .toolkit-node:hover {
-  border-color: var(--accent-primary);
+  border-color: var(--border-hover);
   background-color: var(--surface-elevated);
   box-shadow: var(--shadow-subtle);
-  transform: translateY(-2px);
+}
+
+.toolkit-node:active {
+  transform: scale(0.975);
 }
 
 .toolkit-node__dot {
@@ -110,13 +113,12 @@
   border-radius: 50%;
   background-color: var(--border-strong);
   transition:
-    background-color 200ms var(--ease-editorial),
-    transform 200ms var(--ease-editorial);
+    background-color var(--duration-icon) var(--ease-interaction),
+    transform var(--duration-icon) var(--ease-interaction);
 }
 
 .toolkit-node:hover .toolkit-node__dot {
   background-color: var(--accent-primary);
-  transform: scale(1.2);
 }
 
 .toolkit-node.is-selected {

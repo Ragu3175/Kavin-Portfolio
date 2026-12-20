@@ -18,10 +18,10 @@
   overflow: hidden;
   position: relative;
   transition:
-    background-color 220ms var(--ease-editorial),
-    border-color 220ms var(--ease-editorial),
-    transform 220ms var(--ease-editorial),
-    box-shadow 220ms var(--ease-editorial);
+    background-color var(--duration-card) var(--ease-interaction),
+    border-color var(--duration-hover) var(--ease-interaction),
+    transform var(--duration-card) var(--ease-interaction),
+    box-shadow var(--duration-card) var(--ease-interaction);
 }
 
 .thinking-card::before {
@@ -31,14 +31,18 @@
   height: 2px;
   background: var(--cta-gradient);
   opacity: 0;
-  transition: opacity 200ms var(--ease-editorial);
+  transition: opacity var(--duration-hover) var(--ease-interaction);
 }
 
 .thinking-card:hover {
-  border-color: var(--accent-primary);
+  border-color: var(--border-hover);
   background-color: var(--surface-elevated);
   box-shadow: var(--shadow-card-hover);
   transform: translateY(-3px);
+}
+
+.thinking-card:active {
+  transform: translateY(-1px) scale(0.992);
 }
 
 .thinking-card:hover::before {
@@ -46,9 +50,9 @@
 }
 
 .thinking-card:hover .thinking-card__icon {
-  border-color: var(--accent-primary);
+  border-color: var(--border-hover);
   background-color: var(--accent-soft);
-  transform: scale(1.04);
+  transform: translateY(-1px) scale(1.05);
 }
 
 .thinking-card.is-selected {

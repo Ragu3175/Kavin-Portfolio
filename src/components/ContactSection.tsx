@@ -9,6 +9,7 @@ import {
   GitHubIcon,
   LinkedInIcon,
   MailIcon,
+  PhoneIcon,
 } from './Icons';
 import { SectionHeader } from './SectionHeader';
 import './ContactSection.css';
@@ -72,7 +73,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
       return;
     }
 
-    // 1. Real backend endpoint (only show success after an actual 2xx response)
     if (links.contactEndpoint) {
       try {
         setStatus({ type: 'submitting' });
@@ -104,7 +104,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
       return;
     }
 
-    // 2. Functional mailto fallback when verified email is configured
     if (links.email) {
       const subject = encodeURIComponent(`Portfolio Inquiry from ${trimmedName}`);
       const body = encodeURIComponent(
@@ -118,7 +117,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
       return;
     }
 
-    // 3. Honest pending state when neither email nor backend is configured yet
     setStatus({
       type: 'pending',
       message:
@@ -135,114 +133,185 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
           headingId="contact-heading"
           title={
             <>
-              Get in <span className="editorial-serif">Touch</span>
+              Let&apos;s <span className="editorial-serif">connect.</span>
             </>
           }
-          subtitle="Open to Java Backend Developer and Software Engineer opportunities, technical conversations, and collaborative problem solving."
+          subtitle="Have an opportunity or want to discuss a project? Feel free to reach out."
         />
 
         <div ref={ref} className={`contact-grid reveal ${isVisible ? 'is-visible' : ''}`}>
-          {/* Left Column: Direct Channels */}
+          {/* Left Column: Four Uniform Contact Cards + Resume Bar */}
           <div className="surface-card contact-channels">
             <div className="contact-channels__intro">
               <h3 className="contact-channels__title">Direct Channels</h3>
               <p className="contact-channels__text">
-                Reach out regarding backend engineering roles, Java projects, or production engineering opportunities.
+                Verified contact details and profile channels. Unverified links are held back until confirmed.
               </p>
             </div>
 
-            <ul className="channel-list">
-              <li className="channel-item">
-                <span className="channel-item__icon">
-                  <MailIcon size={17} />
-                </span>
-                <div className="channel-item__body">
-                  <span className="channel-item__label">Email</span>
-                  {links.email ? (
-                    <a href={`mailto:${links.email}`} className="channel-item__link">
-                      <span>{links.email}</span>
-                      <ArrowUpRightIcon size={14} />
-                    </a>
-                  ) : (
-                    <span className="channel-item__pending">
-                      Pending verified address (configure in <code>src/config/profile.ts</code>)
+            <div className="contact-cards-grid">
+              {/* 1. Email */}
+              {links.email ? (
+                <a
+                  href={`mailto:${links.email}`}
+                  className="contact-card contact-card--interactive"
+                  aria-label={`Email ${links.email}`}
+                >
+                  <div className="contact-card__top">
+                    <span className="contact-card__icon">
+                      <MailIcon size={18} />
                     </span>
-                  )}
-                </div>
-              </li>
-
-              <li className="channel-item">
-                <span className="channel-item__icon">
-                  <GitHubIcon size={17} />
-                </span>
-                <div className="channel-item__body">
-                  <span className="channel-item__label">GitHub</span>
-                  {links.githubUrl ? (
-                    <a
-                      href={links.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="channel-item__link"
-                    >
-                      <span>View GitHub Profile</span>
-                      <ArrowUpRightIcon size={14} />
-                    </a>
-                  ) : (
-                    <span className="channel-item__pending">
-                      Pending verified URL (omitted until provided)
+                    <ArrowUpRightIcon size={16} className="contact-card__arrow" />
+                  </div>
+                  <div className="contact-card__body">
+                    <span className="contact-card__label">Email</span>
+                    <span className="contact-card__value">{links.email}</span>
+                  </div>
+                </a>
+              ) : (
+                <div className="contact-card contact-card--pending">
+                  <div className="contact-card__top">
+                    <span className="contact-card__icon">
+                      <MailIcon size={18} />
                     </span>
-                  )}
-                </div>
-              </li>
-
-              <li className="channel-item">
-                <span className="channel-item__icon">
-                  <LinkedInIcon size={17} />
-                </span>
-                <div className="channel-item__body">
-                  <span className="channel-item__label">LinkedIn</span>
-                  {links.linkedinUrl ? (
-                    <a
-                      href={links.linkedinUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="channel-item__link"
-                    >
-                      <span>View LinkedIn Profile</span>
-                      <ArrowUpRightIcon size={14} />
-                    </a>
-                  ) : (
-                    <span className="channel-item__pending">
-                      Pending verified URL (omitted until provided)
+                    <span className="contact-card__status">Pending</span>
+                  </div>
+                  <div className="contact-card__body">
+                    <span className="contact-card__label">Email</span>
+                    <span className="contact-card__value contact-card__value--muted">
+                      Email contact pending
                     </span>
-                  )}
+                  </div>
                 </div>
-              </li>
+              )}
 
-              <li className="channel-item">
-                <span className="channel-item__icon">
-                  <FileTextIcon size={17} />
-                </span>
-                <div className="channel-item__body">
-                  <span className="channel-item__label">Resume</span>
-                  {links.resumeUrl ? (
-                    <a href={links.resumeUrl} download className="channel-item__link">
-                      <span>Download Resume PDF</span>
-                      <ArrowUpRightIcon size={14} />
-                    </a>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={onOpenResume}
-                      className="channel-item__action-link"
-                    >
-                      <span>Open Printable Resume Summary</span>
-                      <ArrowUpRightIcon size={14} />
-                    </button>
-                  )}
+              {/* 2. LinkedIn */}
+              {links.linkedinUrl ? (
+                <a
+                  href={links.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-card contact-card--interactive"
+                  aria-label="Open Kavin Subramani LinkedIn profile"
+                >
+                  <div className="contact-card__top">
+                    <span className="contact-card__icon">
+                      <LinkedInIcon size={18} />
+                    </span>
+                    <ArrowUpRightIcon size={16} className="contact-card__arrow" />
+                  </div>
+                  <div className="contact-card__body">
+                    <span className="contact-card__label">LinkedIn</span>
+                    <span className="contact-card__value">LinkedIn profile</span>
+                  </div>
+                </a>
+              ) : (
+                <div className="contact-card contact-card--pending" aria-label="LinkedIn profile pending verification">
+                  <div className="contact-card__top">
+                    <span className="contact-card__icon">
+                      <LinkedInIcon size={18} />
+                    </span>
+                    <span className="contact-card__status">Pending</span>
+                  </div>
+                  <div className="contact-card__body">
+                    <span className="contact-card__label">LinkedIn</span>
+                    <span className="contact-card__value contact-card__value--muted">
+                      LinkedIn profile
+                    </span>
+                  </div>
                 </div>
-              </li>
-            </ul>
+              )}
+
+              {/* 3. GitHub */}
+              {links.githubUrl ? (
+                <a
+                  href={links.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-card contact-card--interactive"
+                  aria-label="Open Kavin Subramani GitHub profile"
+                >
+                  <div className="contact-card__top">
+                    <span className="contact-card__icon">
+                      <GitHubIcon size={18} />
+                    </span>
+                    <ArrowUpRightIcon size={16} className="contact-card__arrow" />
+                  </div>
+                  <div className="contact-card__body">
+                    <span className="contact-card__label">GitHub</span>
+                    <span className="contact-card__value">GitHub profile</span>
+                  </div>
+                </a>
+              ) : (
+                <div className="contact-card contact-card--pending" aria-label="GitHub profile pending verification">
+                  <div className="contact-card__top">
+                    <span className="contact-card__icon">
+                      <GitHubIcon size={18} />
+                    </span>
+                    <span className="contact-card__status">Pending</span>
+                  </div>
+                  <div className="contact-card__body">
+                    <span className="contact-card__label">GitHub</span>
+                    <span className="contact-card__value contact-card__value--muted">
+                      GitHub profile
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {/* 4. Phone */}
+              {links.phone ? (
+                <a
+                  href={`tel:${links.phone}`}
+                  className="contact-card contact-card--interactive"
+                  aria-label={`Call ${links.phone}`}
+                >
+                  <div className="contact-card__top">
+                    <span className="contact-card__icon">
+                      <PhoneIcon size={18} />
+                    </span>
+                    <ArrowUpRightIcon size={16} className="contact-card__arrow" />
+                  </div>
+                  <div className="contact-card__body">
+                    <span className="contact-card__label">Phone</span>
+                    <span className="contact-card__value">{links.phone}</span>
+                  </div>
+                </a>
+              ) : (
+                <div className="contact-card contact-card--pending" aria-label="Phone contact pending verification">
+                  <div className="contact-card__top">
+                    <span className="contact-card__icon">
+                      <PhoneIcon size={18} />
+                    </span>
+                    <span className="contact-card__status">Pending</span>
+                  </div>
+                  <div className="contact-card__body">
+                    <span className="contact-card__label">Phone</span>
+                    <span className="contact-card__value contact-card__value--muted">
+                      Phone contact
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="contact-resume-bar">
+              <span className="contact-resume-bar__label">
+                <FileTextIcon size={15} />
+                <span>Resume</span>
+              </span>
+              {links.resumeUrl ? (
+                <a href={links.resumeUrl} download className="btn btn--secondary btn--sm">
+                  <span>Download PDF</span>
+                  <ArrowUpRightIcon size={14} />
+                </a>
+              ) : (
+                <button type="button" onClick={onOpenResume} className="btn btn--secondary btn--sm">
+                  <span>View Resume Summary</span>
+                  <ArrowUpRightIcon size={14} />
+                </button>
+              )}
+            </div>
           </div>
 
           {/* Right Column: Contact Form */}
@@ -253,7 +322,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                 {links.contactEndpoint
                   ? 'Messages are delivered directly via the configured contact endpoint.'
                   : links.email
-                    ? 'Submitting opens a pre-filled email draft in your mail application.'
+                    ? `Submitting opens a pre-filled email draft addressed to ${links.email}.`
                     : 'Form submission integration is pending verified email or endpoint setup.'}
               </p>
             </div>

@@ -1,6 +1,13 @@
 import React from 'react';
 import { PROFILE_CONFIG } from '../config/profile';
-import { ArrowUpRightIcon, DownloadIcon, FileTextIcon, GitHubIcon } from './Icons';
+import {
+  ArrowUpRightIcon,
+  DownloadIcon,
+  FileTextIcon,
+  GitHubIcon,
+  LinkedInIcon,
+  MailIcon,
+} from './Icons';
 import './HeroSection.css';
 
 interface HeroSectionProps {
@@ -81,6 +88,45 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
               <span>Selected Work</span>
               <ArrowUpRightIcon size={14} />
             </a>
+
+            {(links.email || links.githubUrl || links.linkedinUrl) && (
+              <div className="hero__social-links" aria-label="Verified contact links">
+                {links.email && (
+                  <a
+                    href={`mailto:${links.email}`}
+                    className="hero__social-btn"
+                    aria-label={`Email ${links.email}`}
+                    title={`Email: ${links.email}`}
+                  >
+                    <MailIcon size={16} />
+                  </a>
+                )}
+                {links.linkedinUrl && (
+                  <a
+                    href={links.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hero__social-btn"
+                    aria-label="LinkedIn profile"
+                    title="LinkedIn"
+                  >
+                    <LinkedInIcon size={16} />
+                  </a>
+                )}
+                {links.githubUrl && (
+                  <a
+                    href={links.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hero__social-btn"
+                    aria-label="GitHub profile"
+                    title="GitHub"
+                  >
+                    <GitHubIcon size={16} />
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </div>
 

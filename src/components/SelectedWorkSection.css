@@ -6,11 +6,22 @@
 .case-study {
   padding: clamp(1.25rem, 3vw, 2rem);
   min-width: 0;
+  transition:
+    transform var(--duration-card) var(--ease-interaction),
+    border-color var(--duration-hover) var(--ease-interaction),
+    background-color var(--duration-hover) var(--ease-interaction),
+    box-shadow var(--duration-card) var(--ease-interaction);
 }
 
 .case-study:hover {
-  border-color: var(--border-strong);
+  transform: translateY(-4px);
+  border-color: var(--border-hover);
+  background-color: var(--surface-elevated);
   box-shadow: var(--shadow-card-hover);
+}
+
+.case-study:active {
+  transform: translateY(-1px);
 }
 
 .case-study__header {
@@ -61,6 +72,14 @@
   background-color: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
+  transition:
+    background-color var(--duration-hover) var(--ease-interaction),
+    border-color var(--duration-hover) var(--ease-interaction);
+}
+
+.case-study__tech-tag:hover {
+  background-color: var(--accent-soft);
+  border-color: var(--border-hover);
 }
 
 .case-study__title {
@@ -304,6 +323,20 @@
   gap: 1.25rem;
   border-style: dashed;
   background-color: transparent;
+  transition:
+    transform var(--duration-card) var(--ease-interaction),
+    border-color var(--duration-hover) var(--ease-interaction),
+    background-color var(--duration-hover) var(--ease-interaction);
+}
+
+.work-wip:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-hover);
+  background-color: var(--accent-violet-soft);
+}
+
+.work-wip:hover .btn svg {
+  transform: translate(2px, -2px);
 }
 
 .work-wip__left {

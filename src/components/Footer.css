@@ -53,15 +53,19 @@
   background-color: var(--bg-surface);
   color: var(--text-secondary);
   transition:
-    color 200ms var(--ease-editorial),
-    border-color 200ms var(--ease-editorial),
-    background-color 200ms var(--ease-editorial),
-    transform 200ms var(--ease-editorial);
+    color var(--duration-icon) var(--ease-interaction),
+    border-color var(--duration-icon) var(--ease-interaction),
+    background-color var(--duration-icon) var(--ease-interaction),
+    transform var(--duration-icon) var(--ease-interaction);
 }
 
 .footer__social-link:hover {
-  color: var(--text-primary);
-  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  border-color: var(--border-hover);
   background-color: var(--surface-elevated);
-  transform: translateY(-2px);
+  transform: scale(1.06);
+}
+
+.footer__social-link:active {
+  transform: scale(0.95);
 }

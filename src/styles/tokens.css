@@ -125,10 +125,14 @@
   --radius-lg: 12px;
   --radius-pill: 999px;
 
-  /* Motion System (180-450ms deliberate curves) */
+  /* Motion & Interaction System */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-interaction: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --duration-fast: 180ms;
+  --duration-icon: 190ms;
+  --duration-hover: 210ms;
+  --duration-card: 250ms;
   --duration-base: 280ms;
   --duration-slow: 420ms;
 }
