@@ -151,6 +151,30 @@
   opacity: 0.88;
 }
 
+/* Email Fallback Helper */
+.contact-email-fallback {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--border-hover);
+}
+
+.contact-email-fallback__text {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.contact-email-fallback__actions,
+.contact-form__fallback-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
 /* Resume Shortcut Bar */
 .contact-resume-bar {
   display: flex;
@@ -262,6 +286,11 @@
 @media (min-width: 560px) {
   .contact-cards-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-card--wide {
+    grid-column: 1 / -1;
+    min-height: 108px;
   }
 }
 

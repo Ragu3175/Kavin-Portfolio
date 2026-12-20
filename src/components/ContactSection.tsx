@@ -7,6 +7,7 @@ import {
   CopyIcon,
   FileTextIcon,
   GitHubIcon,
+  GlobeIcon,
   LinkedInIcon,
   MailIcon,
   PhoneIcon,
@@ -26,6 +27,10 @@ type FormStatus =
   | { type: 'pending'; message: string }
   | { type: 'error'; message: string };
 
+function formatDisplayUrl(url: string): string {
+  return url.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
+}
+
 export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) => {
   const { links, identity } = PROFILE_CONFIG;
   const { ref, isVisible } = useReveal<HTMLDivElement>(0.12);
@@ -35,6 +40,27 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<FormStatus>({ type: 'idle' });
   const [copied, setCopied] = useState(false);
+  const [emailHelperOpen, setEmailHelperOpen] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
+  const [draftMailtoParams, setDraftMailtoParams] = useState<{ subject: string; body: string } | null>(null);
+
+  const buildGmailUrl = (to: string, subject?: string, body?: string) => {
+    const params = new URLSearchParams({ view: 'cm', fs: '1', to });
+    if (subject) params.set('su', subject);
+    if (body) params.set('body', body);
+    return `https://mail.google.com/mail/?${params.toString()}`;
+  };
+
+  const handleCopyEmail = async () => {
+    if (!links.email) return;
+    try {
+      await navigator.clipboard.writeText(links.email);
+      setEmailCopied(true);
+      window.setTimeout(() => setEmailCopied(false), 2400);
+    } catch {
+      // Ignore clipboard failure
+    }
+  };
 
   const handleCopyDraft = async () => {
     const formatted = `To: ${identity.name}\nFrom: ${name || '(Your Name)'} <${email || '(Your Email)'}>\n\n${message || '(Message)'}`;
@@ -105,14 +131,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
     }
 
     if (links.email) {
-      const subject = encodeURIComponent(`Portfolio Inquiry from ${trimmedName}`);
-      const body = encodeURIComponent(
-        `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\n${trimmedMessage}`,
-      );
+      const subjectText = `Portfolio Inquiry from ${trimmedName}`;
+      const bodyText = `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\n${trimmedMessage}`;
+      const subject = encodeURIComponent(subjectText);
+      const body = encodeURIComponent(bodyText);
+      setDraftMailtoParams({ subject: subjectText, body: bodyText });
       window.location.href = `mailto:${links.email}?subject=${subject}&body=${body}`;
       setStatus({
         type: 'mailto',
-        message: `Opened your default email client addressed to ${links.email} with this draft pre-filled.`,
+        message: `Triggered your default mail app for ${links.email}. If nothing opened, use "Open in Gmail" below.`,
       });
       return;
     }
@@ -120,7 +147,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
     setStatus({
       type: 'pending',
       message:
-        'Direct submission integration is pending configuration (email and backend endpoint are not yet set in src/config/profile.ts). No message was transmitted—use "Copy Message Draft" below to save your text.',
+        'Direct submission integration is pending configuration. No message was transmitted—use "Copy Message Draft" below to save your text.',
     });
   };
 
@@ -140,22 +167,23 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
         />
 
         <div ref={ref} className={`contact-grid reveal ${isVisible ? 'is-visible' : ''}`}>
-          {/* Left Column: Four Uniform Contact Cards + Resume Bar */}
+          {/* Left Column: Five Confirmed Direct Channels + Resume Download */}
           <div className="surface-card contact-channels">
             <div className="contact-channels__intro">
               <h3 className="contact-channels__title">Direct Channels</h3>
               <p className="contact-channels__text">
-                Verified contact details and profile channels. Unverified links are held back until confirmed.
+                Reach out directly via email, phone, GitHub, LinkedIn, or view the live portfolio link.
               </p>
             </div>
 
             <div className="contact-cards-grid">
               {/* 1. Email */}
-              {links.email ? (
+              {links.email && (
                 <a
                   href={`mailto:${links.email}`}
                   className="contact-card contact-card--interactive"
                   aria-label={`Email ${links.email}`}
+                  onClick={() => setEmailHelperOpen(true)}
                 >
                   <div className="contact-card__top">
                     <span className="contact-card__icon">
@@ -168,99 +196,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                     <span className="contact-card__value">{links.email}</span>
                   </div>
                 </a>
-              ) : (
-                <div className="contact-card contact-card--pending">
-                  <div className="contact-card__top">
-                    <span className="contact-card__icon">
-                      <MailIcon size={18} />
-                    </span>
-                    <span className="contact-card__status">Pending</span>
-                  </div>
-                  <div className="contact-card__body">
-                    <span className="contact-card__label">Email</span>
-                    <span className="contact-card__value contact-card__value--muted">
-                      Email contact pending
-                    </span>
-                  </div>
-                </div>
               )}
 
-              {/* 2. LinkedIn */}
-              {links.linkedinUrl ? (
-                <a
-                  href={links.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="contact-card contact-card--interactive"
-                  aria-label="Open Kavin Subramani LinkedIn profile"
-                >
-                  <div className="contact-card__top">
-                    <span className="contact-card__icon">
-                      <LinkedInIcon size={18} />
-                    </span>
-                    <ArrowUpRightIcon size={16} className="contact-card__arrow" />
-                  </div>
-                  <div className="contact-card__body">
-                    <span className="contact-card__label">LinkedIn</span>
-                    <span className="contact-card__value">LinkedIn profile</span>
-                  </div>
-                </a>
-              ) : (
-                <div className="contact-card contact-card--pending" aria-label="LinkedIn profile pending verification">
-                  <div className="contact-card__top">
-                    <span className="contact-card__icon">
-                      <LinkedInIcon size={18} />
-                    </span>
-                    <span className="contact-card__status">Pending</span>
-                  </div>
-                  <div className="contact-card__body">
-                    <span className="contact-card__label">LinkedIn</span>
-                    <span className="contact-card__value contact-card__value--muted">
-                      LinkedIn profile
-                    </span>
-                  </div>
-                </div>
-              )}
-
-              {/* 3. GitHub */}
-              {links.githubUrl ? (
-                <a
-                  href={links.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="contact-card contact-card--interactive"
-                  aria-label="Open Kavin Subramani GitHub profile"
-                >
-                  <div className="contact-card__top">
-                    <span className="contact-card__icon">
-                      <GitHubIcon size={18} />
-                    </span>
-                    <ArrowUpRightIcon size={16} className="contact-card__arrow" />
-                  </div>
-                  <div className="contact-card__body">
-                    <span className="contact-card__label">GitHub</span>
-                    <span className="contact-card__value">GitHub profile</span>
-                  </div>
-                </a>
-              ) : (
-                <div className="contact-card contact-card--pending" aria-label="GitHub profile pending verification">
-                  <div className="contact-card__top">
-                    <span className="contact-card__icon">
-                      <GitHubIcon size={18} />
-                    </span>
-                    <span className="contact-card__status">Pending</span>
-                  </div>
-                  <div className="contact-card__body">
-                    <span className="contact-card__label">GitHub</span>
-                    <span className="contact-card__value contact-card__value--muted">
-                      GitHub profile
-                    </span>
-                  </div>
-                </div>
-              )}
-
-              {/* 4. Phone */}
-              {links.phone ? (
+              {/* 2. Phone */}
+              {links.phone && (
                 <a
                   href={`tel:${links.phone}`}
                   className="contact-card contact-card--interactive"
@@ -277,32 +216,122 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                     <span className="contact-card__value">{links.phone}</span>
                   </div>
                 </a>
-              ) : (
-                <div className="contact-card contact-card--pending" aria-label="Phone contact pending verification">
+              )}
+
+              {/* 3. GitHub */}
+              {links.githubUrl && (
+                <a
+                  href={links.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-card contact-card--interactive"
+                  aria-label="Open Kavin Subramani GitHub profile"
+                >
                   <div className="contact-card__top">
                     <span className="contact-card__icon">
-                      <PhoneIcon size={18} />
+                      <GitHubIcon size={18} />
                     </span>
-                    <span className="contact-card__status">Pending</span>
+                    <ArrowUpRightIcon size={16} className="contact-card__arrow" />
                   </div>
                   <div className="contact-card__body">
-                    <span className="contact-card__label">Phone</span>
-                    <span className="contact-card__value contact-card__value--muted">
-                      Phone contact
+                    <span className="contact-card__label">GitHub</span>
+                    <span className="contact-card__value">
+                      {formatDisplayUrl(links.githubUrl)}
                     </span>
                   </div>
-                </div>
+                </a>
+              )}
+
+              {/* 4. LinkedIn */}
+              {links.linkedinUrl && (
+                <a
+                  href={links.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-card contact-card--interactive"
+                  aria-label="Open Kavin Subramani LinkedIn profile"
+                >
+                  <div className="contact-card__top">
+                    <span className="contact-card__icon">
+                      <LinkedInIcon size={18} />
+                    </span>
+                    <ArrowUpRightIcon size={16} className="contact-card__arrow" />
+                  </div>
+                  <div className="contact-card__body">
+                    <span className="contact-card__label">LinkedIn</span>
+                    <span className="contact-card__value">
+                      {formatDisplayUrl(links.linkedinUrl)}
+                    </span>
+                  </div>
+                </a>
+              )}
+
+              {/* 5. Website */}
+              {links.websiteUrl && (
+                <a
+                  href={links.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-card contact-card--interactive contact-card--wide"
+                  aria-label="Open Kavin Subramani Portfolio Website"
+                >
+                  <div className="contact-card__top">
+                    <span className="contact-card__icon">
+                      <GlobeIcon size={18} />
+                    </span>
+                    <ArrowUpRightIcon size={16} className="contact-card__arrow" />
+                  </div>
+                  <div className="contact-card__body">
+                    <span className="contact-card__label">Website</span>
+                    <span className="contact-card__value">
+                      {formatDisplayUrl(links.websiteUrl)}
+                    </span>
+                  </div>
+                </a>
               )}
             </div>
+
+            {links.email && emailHelperOpen && (
+              <div className="contact-email-fallback" role="status" aria-live="polite">
+                <p className="contact-email-fallback__text">
+                  No mail app opened? Compose directly in Gmail or copy{' '}
+                  <strong>{links.email}</strong>:
+                </p>
+                <div className="contact-email-fallback__actions">
+                  <a
+                    href={buildGmailUrl(links.email)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn--primary btn--sm"
+                  >
+                    <MailIcon size={14} />
+                    <span>Open in Gmail</span>
+                    <ArrowUpRightIcon size={13} />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="btn btn--secondary btn--sm"
+                  >
+                    {emailCopied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
+                    <span>{emailCopied ? 'Email Copied' : 'Copy Email'}</span>
+                  </button>
+                </div>
+              </div>
+            )}
 
             <div className="contact-resume-bar">
               <span className="contact-resume-bar__label">
                 <FileTextIcon size={15} />
-                <span>Resume</span>
+                <span>Official Resume</span>
               </span>
               {links.resumeUrl ? (
-                <a href={links.resumeUrl} download className="btn btn--secondary btn--sm">
-                  <span>Download PDF</span>
+                <a
+                  href={links.resumeUrl}
+                  download={links.resumeFileName}
+                  className="btn btn--secondary btn--sm"
+                >
+                  <span>Download Resume PDF</span>
                   <ArrowUpRightIcon size={14} />
                 </a>
               ) : (
@@ -385,7 +414,25 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                 role="status"
                 aria-live="polite"
               >
-                {status.type === 'submitting' ? 'Sending message...' : status.message}
+                <p>{status.type === 'submitting' ? 'Sending message...' : status.message}</p>
+                {status.type === 'mailto' && links.email && (
+                  <div className="contact-form__fallback-row">
+                    <a
+                      href={buildGmailUrl(
+                        links.email,
+                        draftMailtoParams?.subject,
+                        draftMailtoParams?.body,
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn--secondary btn--sm"
+                    >
+                      <MailIcon size={14} />
+                      <span>Open in Gmail</span>
+                      <ArrowUpRightIcon size={13} />
+                    </a>
+                  </div>
+                )}
               </div>
             )}
 

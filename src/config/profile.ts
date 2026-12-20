@@ -72,6 +72,14 @@ export const PORTFOLIO_SECTIONS: NavSectionItem[] = [
   { id: 'contact', number: '07', label: 'Contact', fullTitle: 'Get in Touch' },
 ];
 
+export const contact = {
+  email: 'kavinks8847@gmail.com',
+  phone: '+918438318847',
+  github: 'https://github.com/Kavin-Developer26',
+  linkedin: 'https://www.linkedin.com/in/kavin-s-1405772a5/',
+  website: 'https://kavin-subramani-portfolio.vercel.app/',
+} as const;
+
 export interface ContactChannel {
   value: string | null;
   verified: boolean;
@@ -96,8 +104,7 @@ export function getVerifiedContactValue(channel: ContactChannel): string | null 
 
 /**
  * Centralized profile and external link configuration.
- * Unverified or generic placeholder values (`verified: false`) are never
- * rendered as active clickable links.
+ * All confirmed contact channels and resume asset paths are derived from `contact`.
  */
 export const PROFILE_CONFIG = {
   identity: {
@@ -120,11 +127,11 @@ export const PROFILE_CONFIG = {
   },
 
   contact: {
-    email: { value: 'kavinks8847@gmail.com', verified: true } satisfies ContactChannel,
-    phone: { value: '+8438318847', verified: false } satisfies ContactChannel,
-    linkedin: { value: 'https://www.linkedin.com/feed/', verified: false } satisfies ContactChannel,
-    github: { value: 'https://github.com/', verified: false } satisfies ContactChannel,
-    website: { value: 'mysite.com', verified: false } satisfies ContactChannel,
+    email: { value: contact.email, verified: true } satisfies ContactChannel,
+    phone: { value: contact.phone, verified: true } satisfies ContactChannel,
+    linkedin: { value: contact.linkedin, verified: true } satisfies ContactChannel,
+    github: { value: contact.github, verified: true } satisfies ContactChannel,
+    website: { value: contact.website, verified: true } satisfies ContactChannel,
   },
 
   links: {
@@ -143,7 +150,8 @@ export const PROFILE_CONFIG = {
     get websiteUrl(): string | null {
       return getVerifiedContactValue(PROFILE_CONFIG.contact.website);
     },
-    resumeUrl: null as string | null, // e.g. '/Kavin_Subramani_Resume.pdf'
+    resumeUrl: '/Kavin_Subramani_Resume.pdf' as string | null,
+    resumeFileName: 'Kavin_Subramani_Resume.pdf',
     contactEndpoint: null as string | null, // Optional POST endpoint for contact form
   },
 

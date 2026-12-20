@@ -54,7 +54,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     setMobileOpen(false);
   };
 
-  const { githubUrl, linkedinUrl, resumeUrl } = PROFILE_CONFIG.links;
+  const { githubUrl, linkedinUrl, resumeUrl, resumeFileName } = PROFILE_CONFIG.links;
 
   return (
     <header className={`navbar no-print ${scrolled ? 'navbar--scrolled' : ''}`}>
@@ -89,7 +89,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="navbar__icon-btn"
+              className="navbar__icon-btn navbar__social-btn"
               aria-label="GitHub profile"
               title="GitHub"
             >
@@ -101,7 +101,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               href={linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="navbar__icon-btn"
+              className="navbar__icon-btn navbar__social-btn"
               aria-label="LinkedIn profile"
               title="LinkedIn"
             >
@@ -112,7 +112,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {resumeUrl ? (
             <a
               href={resumeUrl}
-              download
+              download={resumeFileName}
               className="btn btn--secondary btn--sm navbar__resume-btn"
             >
               <FileTextIcon size={14} />
@@ -186,7 +186,12 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <div className="navbar__mobile-footer">
             {resumeUrl ? (
-              <a href={resumeUrl} download className="btn btn--primary btn--sm" onClick={handleLinkClick}>
+              <a
+                href={resumeUrl}
+                download={resumeFileName}
+                className="btn btn--primary btn--sm"
+                onClick={handleLinkClick}
+              >
                 <FileTextIcon size={15} />
                 <span>Download Resume</span>
               </a>

@@ -60,7 +60,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
 
           <div className="hero__actions hero-stagger hero-stagger-5">
             {links.resumeUrl ? (
-              <a href={links.resumeUrl} download className="btn btn--primary">
+              <a
+                href={links.resumeUrl}
+                download={links.resumeFileName}
+                className="btn btn--primary"
+              >
                 <DownloadIcon size={16} />
                 <span>Download Resume</span>
               </a>
@@ -71,34 +75,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
               </button>
             )}
 
-            {links.githubUrl && (
-              <a
-                href={links.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn--secondary"
-              >
-                <GitHubIcon size={16} />
-                <span>GitHub</span>
-                <ArrowUpRightIcon size={14} />
-              </a>
-            )}
-
             <a href="#selected-work" className="btn btn--secondary hero__work-btn">
               <span>Selected Work</span>
               <ArrowUpRightIcon size={14} />
             </a>
 
-            {(links.email || links.githubUrl || links.linkedinUrl) && (
-              <div className="hero__social-links" aria-label="Verified contact links">
-                {links.email && (
+            {(links.githubUrl || links.linkedinUrl || links.email) && (
+              <div className="hero__social-links" aria-label="Contact and profile links">
+                {links.githubUrl && (
                   <a
-                    href={`mailto:${links.email}`}
+                    href={links.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="hero__social-btn"
-                    aria-label={`Email ${links.email}`}
-                    title={`Email: ${links.email}`}
+                    aria-label="GitHub profile"
+                    title="GitHub"
                   >
-                    <MailIcon size={16} />
+                    <GitHubIcon size={16} />
                   </a>
                 )}
                 {links.linkedinUrl && (
@@ -113,16 +106,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
                     <LinkedInIcon size={16} />
                   </a>
                 )}
-                {links.githubUrl && (
+                {links.email && (
                   <a
-                    href={links.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={`mailto:${links.email}`}
                     className="hero__social-btn"
-                    aria-label="GitHub profile"
-                    title="GitHub"
+                    aria-label={`Email ${links.email}`}
+                    title={`Email: ${links.email}`}
                   >
-                    <GitHubIcon size={16} />
+                    <MailIcon size={16} />
                   </a>
                 )}
               </div>
