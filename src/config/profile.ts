@@ -68,9 +68,8 @@ export const PORTFOLIO_SECTIONS: NavSectionItem[] = [
   { id: 'selected-work', number: '03', label: 'Work', fullTitle: 'Selected Work' },
   { id: 'inside-production', number: '04', label: 'Production', fullTitle: 'Inside Production' },
   { id: 'toolkit', number: '05', label: 'Toolkit', fullTitle: 'My Engineering Toolkit' },
-  { id: 'logic-playground', number: '06', label: 'Playground', fullTitle: 'The Logic Playground' },
-  { id: 'journey', number: '07', label: 'Journey', fullTitle: 'The Journey' },
-  { id: 'contact', number: '08', label: 'Contact', fullTitle: "Let's Build Something" },
+  { id: 'journey', number: '06', label: 'Journey', fullTitle: 'The Journey' },
+  { id: 'contact', number: '07', label: 'Contact', fullTitle: 'Get in Touch' },
 ];
 
 /**
@@ -355,7 +354,7 @@ export const PROFILE_CONFIG = {
       group: 'backend',
       contextTag: 'Problem Solving',
       summary: 'Data structures and algorithms for analyzing time/space trade-offs and writing efficient logic.',
-      usageContext: 'Sorting, searching, and structured problem solving (demonstrated in Section 06).',
+      usageContext: 'Applied to algorithmic problem solving, sorting, searching, and complexity-aware backend code.',
     },
 
     // Frontend

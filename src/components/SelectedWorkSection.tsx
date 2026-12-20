@@ -195,8 +195,8 @@ export const SelectedWorkSection: React.FC = () => {
                 Additional backend and full-stack Java projects are currently being built and documented—only verified, completed implementations are listed here.
               </p>
             </div>
-            <a href="#logic-playground" className="btn btn--secondary btn--sm">
-              <span>Explore Logic Playground</span>
+            <a href="#toolkit" className="btn btn--secondary btn--sm">
+              <span>Explore Engineering Toolkit</span>
               <ArrowUpRightIcon size={14} />
             </a>
           </aside>

@@ -1,66 +1,108 @@
 :root,
 [data-theme='light'] {
-  /* Palette — Quiet Precision (Light) */
-  --bg-main: #f7f6f2;
-  --bg-surface: #ffffff;
-  --bg-subtle: #efede8;
-  --bg-elevated: #ffffff;
-  --text-primary: #202124;
-  --text-secondary: #777a80;
-  --text-tertiary: #95989e;
-  --border-subtle: #e7e5df;
-  --border-strong: #d4d1c9;
-  --accent: #647c99;
-  --accent-hover: #536984;
-  --accent-soft: rgba(100, 124, 153, 0.1);
-  --accent-border: rgba(100, 124, 153, 0.32);
+  /* Approved Midnight Violet Tokens — Light Theme */
+  --background: #F8F7FC;
+  --surface: #FFFFFF;
+  --surface-elevated: #F0ECF8;
 
-  /* Semantic states (restrained editorial tones) */
-  --status-available: #4e7a65;
-  --status-available-soft: rgba(78, 122, 101, 0.14);
-  --bar-default: #d6d3cb;
-  --bar-compare: #647c99;
-  --bar-swap: #3f556e;
-  --bar-pivot: #8d745a;
-  --bar-sorted: #4e7a65;
+  --text-primary: #191426;
+  --text-secondary: #716B80;
+  --text-muted: #928BA0;
 
-  --shadow-subtle: 0 1px 2px rgba(32, 33, 36, 0.04), 0 4px 12px rgba(32, 33, 36, 0.03);
-  --shadow-card-hover: 0 6px 24px rgba(32, 33, 36, 0.06), 0 1px 3px rgba(32, 33, 36, 0.04);
-  --shadow-modal: 0 24px 60px rgba(32, 33, 36, 0.16);
-  --backdrop: rgba(32, 33, 36, 0.36);
+  --accent-primary: #9333EA;
+  --accent-secondary: #C026D3;
+  --accent-violet: #8B5CF6;
+  --accent-cyan: #0891B2;
+
+  --border: #E7E1F0;
+  --border-hover: rgba(147, 51, 234, 0.4);
+
+  /* Semantic Aliases & Surface Mappings */
+  --bg-main: var(--background);
+  --bg-surface: var(--surface);
+  --bg-subtle: var(--surface-elevated);
+  --bg-elevated: var(--surface-elevated);
+  --text-tertiary: var(--text-muted);
+  --border-subtle: var(--border);
+  --border-strong: var(--border-hover);
+  --accent: var(--accent-primary);
+  --accent-soft: rgba(147, 51, 234, 0.09);
+  --accent-border: var(--border-hover);
+  --accent-violet-soft: rgba(139, 92, 246, 0.08);
+  --accent-cyan-soft: rgba(8, 145, 178, 0.1);
+  --accent-cyan-border: rgba(8, 145, 178, 0.28);
+
+  --cta-gradient: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  --cta-gradient-hover: linear-gradient(135deg, var(--accent-violet) 0%, var(--accent-secondary) 100%);
+  --project-violet-wash: linear-gradient(160deg, rgba(139, 92, 246, 0.07) 0%, rgba(147, 51, 234, 0.02) 100%);
+  --cta-text: #FFFFFF;
+
+  --status-available: #0891B2;
+  --status-available-soft: rgba(8, 145, 178, 0.1);
+  --status-error-border: rgba(190, 46, 86, 0.4);
+  --status-error-bg: rgba(190, 46, 86, 0.08);
+  --status-success-border: rgba(8, 145, 178, 0.4);
+  --status-success-bg: rgba(8, 145, 178, 0.1);
+
+  --shadow-subtle: 0 1px 2px rgba(25, 20, 38, 0.04), 0 6px 18px rgba(25, 20, 38, 0.04);
+  --shadow-card-hover: 0 8px 26px rgba(25, 20, 38, 0.07), 0 2px 6px rgba(147, 51, 234, 0.06);
+  --shadow-cta: 0 4px 14px rgba(147, 51, 234, 0.22);
+  --shadow-modal: 0 24px 60px rgba(25, 20, 38, 0.18);
+  --backdrop: rgba(25, 20, 38, 0.42);
 
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  /* Palette — Quiet Precision (Dark) */
-  --bg-main: #17191d;
-  --bg-surface: #202329;
-  --bg-subtle: #282c34;
-  --bg-elevated: #242830;
-  --text-primary: #f1f1ef;
-  --text-secondary: #a0a3aa;
-  --text-tertiary: #757982;
-  --border-subtle: #30343b;
-  --border-strong: #414650;
-  --accent: #8ca6c4;
-  --accent-hover: #a0b8d4;
-  --accent-soft: rgba(140, 166, 196, 0.12);
-  --accent-border: rgba(140, 166, 196, 0.34);
+  /* Approved Midnight Violet Tokens — Dark Theme */
+  --background: #090713;
+  --surface: #121020;
+  --surface-elevated: #1B1730;
 
-  /* Semantic states */
-  --status-available: #70a389;
-  --status-available-soft: rgba(112, 163, 137, 0.16);
-  --bar-default: #393e47;
-  --bar-compare: #8ca6c4;
-  --bar-swap: #b4cbe4;
-  --bar-pivot: #b89d7d;
-  --bar-sorted: #70a389;
+  --text-primary: #E5DFF1;
+  --text-secondary: #AAA3B9;
+  --text-muted: #777187;
 
-  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.2), 0 6px 16px rgba(0, 0, 0, 0.18);
-  --shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.32), 0 2px 6px rgba(0, 0, 0, 0.2);
-  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.55);
-  --backdrop: rgba(10, 12, 15, 0.65);
+  --accent-primary: #A855F7;
+  --accent-secondary: #D946EF;
+  --accent-violet: #8B5CF6;
+  --accent-cyan: #22D3EE;
+
+  --border: rgba(196, 181, 253, 0.13);
+  --border-hover: rgba(168, 85, 247, 0.45);
+
+  /* Semantic Aliases & Surface Mappings */
+  --bg-main: var(--background);
+  --bg-surface: var(--surface);
+  --bg-subtle: var(--surface-elevated);
+  --bg-elevated: var(--surface-elevated);
+  --text-tertiary: var(--text-muted);
+  --border-subtle: var(--border);
+  --border-strong: var(--border-hover);
+  --accent: var(--accent-primary);
+  --accent-soft: rgba(168, 85, 247, 0.13);
+  --accent-border: var(--border-hover);
+  --accent-violet-soft: rgba(139, 92, 246, 0.1);
+  --accent-cyan-soft: rgba(34, 211, 238, 0.1);
+  --accent-cyan-border: rgba(34, 211, 238, 0.3);
+
+  --cta-gradient: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  --cta-gradient-hover: linear-gradient(135deg, var(--accent-violet) 0%, var(--accent-secondary) 100%);
+  --project-violet-wash: linear-gradient(160deg, rgba(139, 92, 246, 0.1) 0%, rgba(18, 16, 32, 0.45) 100%);
+  --cta-text: #FFFFFF;
+
+  --status-available: #22D3EE;
+  --status-available-soft: rgba(34, 211, 238, 0.12);
+  --status-error-border: rgba(244, 63, 94, 0.45);
+  --status-error-bg: rgba(244, 63, 94, 0.11);
+  --status-success-border: rgba(34, 211, 238, 0.42);
+  --status-success-bg: rgba(34, 211, 238, 0.12);
+
+  --shadow-subtle: 0 2px 6px rgba(0, 0, 0, 0.28), 0 8px 22px rgba(9, 7, 19, 0.35);
+  --shadow-card-hover: 0 10px 30px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(168, 85, 247, 0.1);
+  --shadow-cta: 0 6px 18px rgba(168, 85, 247, 0.26);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.65);
+  --backdrop: rgba(6, 4, 14, 0.72);
 
   color-scheme: dark;
 }
@@ -73,8 +115,8 @@
 
   /* Spacing & Layout */
   --container-max: 1120px;
-  --container-pad: clamp(1.25rem, 4vw, 2.5rem);
-  --section-pad-y: clamp(4.5rem, 8vw, 7.25rem);
+  --container-pad: clamp(1rem, 4vw, 2.5rem);
+  --section-pad-y: clamp(3.75rem, 7.5vw, 6.75rem);
   --nav-height: 68px;
 
   /* Radii (used sparingly & consistently) */

@@ -133,7 +133,7 @@ p {
 .section-header__rule {
   width: 1.75rem;
   height: 1px;
-  background-color: var(--border-strong);
+  background-color: var(--border-subtle);
 }
 
 .section-header__title {
@@ -183,29 +183,31 @@ p {
   letter-spacing: -0.01em;
   border: 1px solid transparent;
   transition:
-    background-color var(--duration-fast) var(--ease-editorial),
-    border-color var(--duration-fast) var(--ease-editorial),
-    color var(--duration-fast) var(--ease-editorial),
-    transform var(--duration-fast) var(--ease-editorial),
-    box-shadow var(--duration-fast) var(--ease-editorial);
+    background-color 200ms var(--ease-editorial),
+    border-color 200ms var(--ease-editorial),
+    color 200ms var(--ease-editorial),
+    transform 200ms var(--ease-editorial),
+    box-shadow 200ms var(--ease-editorial);
   white-space: nowrap;
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: translateY(0);
 }
 
 .btn--primary {
-  background-color: var(--text-primary);
-  color: var(--bg-main);
-  border-color: var(--text-primary);
+  background: var(--cta-gradient);
+  color: var(--cta-text);
+  border-color: transparent;
+  box-shadow: var(--shadow-cta);
 }
 
 .btn--primary:hover {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
-  transform: translateY(-1px);
+  background: var(--cta-gradient-hover);
+  border-color: transparent;
+  color: var(--cta-text);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .btn--secondary {
@@ -215,9 +217,10 @@ p {
 }
 
 .btn--secondary:hover {
-  border-color: var(--accent-border);
-  background-color: var(--bg-subtle);
-  transform: translateY(-1px);
+  border-color: var(--accent-primary);
+  background-color: var(--surface-elevated);
+  box-shadow: var(--shadow-subtle);
+  transform: translateY(-2px);
 }
 
 .btn--ghost {
@@ -229,6 +232,7 @@ p {
 .btn--ghost:hover {
   color: var(--text-primary);
   background-color: var(--bg-subtle);
+  transform: translateY(-1px);
 }
 
 .btn--sm {

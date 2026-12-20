@@ -1,27 +1,75 @@
-.principles-grid {
+.thinking-wrapper {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.thinking-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
-  align-items: start;
+  align-items: stretch;
+  gap: 20px;
 }
 
-.principle-card {
+.thinking-card {
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
+  position: relative;
+  transition:
+    background-color 220ms var(--ease-editorial),
+    border-color 220ms var(--ease-editorial),
+    transform 220ms var(--ease-editorial),
+    box-shadow 220ms var(--ease-editorial);
 }
 
-.principle-card:hover {
-  border-color: var(--border-strong);
+.thinking-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--cta-gradient);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-editorial);
+}
+
+.thinking-card:hover {
+  border-color: var(--accent-primary);
+  background-color: var(--surface-elevated);
   box-shadow: var(--shadow-card-hover);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
-.principle-card.is-open {
-  border-color: var(--accent-border);
+.thinking-card:hover::before {
+  opacity: 1;
 }
 
-.principle-card__trigger {
+.thinking-card:hover .thinking-card__icon {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-soft);
+  transform: scale(1.04);
+}
+
+.thinking-card.is-selected {
+  border-color: var(--border-hover);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.thinking-card.is-selected:hover {
+  background-color: var(--surface-elevated);
+}
+
+.thinking-card.is-selected::before {
+  opacity: 1;
+}
+
+.thinking-card__trigger {
   width: 100%;
-  display: grid;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
   gap: 1.1rem;
   padding: 1.5rem;
   text-align: left;
@@ -29,13 +77,14 @@
   border: none;
 }
 
-.principle-card__top {
+.thinking-card__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
 }
 
-.principle-card__icon {
+.thinking-card__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -43,102 +92,180 @@
   height: 40px;
   border-radius: var(--radius-md);
   background-color: var(--accent-soft);
-  color: var(--accent);
-  border: 1px solid var(--accent-border);
+  color: var(--accent-primary);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  transition:
+    border-color 200ms var(--ease-editorial),
+    background-color 200ms var(--ease-editorial),
+    transform 200ms var(--ease-editorial);
 }
 
-.principle-card__index {
+.thinking-card.is-selected .thinking-card__icon {
+  border-color: var(--border-hover);
+  background-color: var(--accent-violet-soft);
+}
+
+.thinking-card__index {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--text-tertiary);
+  color: var(--text-muted);
 }
 
-.principle-card__body {
-  display: grid;
-  gap: 0.5rem;
+.thinking-card.is-selected .thinking-card__index {
+  color: var(--accent-cyan);
 }
 
-.principle-card__title {
+.thinking-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1 1 auto;
+}
+
+.thinking-card__title {
   font-size: 1.15rem;
   font-weight: 600;
   letter-spacing: -0.015em;
+  line-height: 1.3;
   color: var(--text-primary);
 }
 
-.principle-card__summary {
+.thinking-card__summary {
   font-size: 0.94rem;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
-
-.principle-card__toggle-row {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--border-subtle);
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--accent);
-}
-
-.principle-card__chevron {
-  transition: transform var(--duration-base) var(--ease-editorial);
-}
-
-.principle-card__chevron.is-rotated {
-  transform: rotate(180deg);
-}
-
-/* Smooth CSS grid collapse */
-.principle-card__collapse {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows var(--duration-base) var(--ease-editorial);
-}
-
-.principle-card__collapse.is-open {
-  grid-template-rows: 1fr;
-}
-
-.principle-card__collapse-inner {
-  overflow: hidden;
-}
-
-.principle-card__example {
-  margin: 0 1.5rem 1.5rem;
-  padding: 1rem 1.1rem;
-  border-radius: var(--radius-md);
-  background-color: var(--bg-main);
-  border: 1px solid var(--border-subtle);
-  display: grid;
-  gap: 0.5rem;
-}
-
-.principle-card__example-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-}
-
-.principle-card__example-text {
-  font-size: 0.89rem;
   line-height: 1.62;
   color: var(--text-secondary);
 }
 
-.principle-card__takeaway {
-  font-size: 0.84rem;
+.thinking-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--accent-primary);
+}
+
+.thinking-card__chevron {
+  transition: transform var(--duration-base) var(--ease-editorial);
+  flex-shrink: 0;
+}
+
+.thinking-card__chevron.is-rotated {
+  transform: rotate(180deg);
+}
+
+/* Shared Detail Panel beneath the grid */
+.thinking-panel-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 180ms var(--ease-editorial),
+    opacity 140ms var(--ease-standard);
+}
+
+.thinking-panel-collapse.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.thinking-panel-collapse__inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+@keyframes panelContentReveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.thinking-panel {
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border-color: var(--border-hover);
+  background: var(--project-violet-wash);
+  display: grid;
+  gap: 0.95rem;
+  animation: panelContentReveal 150ms var(--ease-editorial);
+}
+
+.thinking-panel__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.thinking-panel__title-group {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.thinking-panel__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent-primary);
+}
+
+.thinking-panel__label {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.thinking-panel__close {
+  color: var(--text-secondary);
+}
+
+.thinking-panel__detail {
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+  max-width: 62ch;
+}
+
+.thinking-panel__takeaway-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--border);
+}
+
+.thinking-panel__takeaway-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-cyan-soft);
+  color: var(--accent-cyan);
+  border: 1px solid var(--accent-cyan-border);
+}
+
+.thinking-panel__takeaway {
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--text-primary);
-  padding-top: 0.35rem;
-  border-top: 1px dashed var(--border-subtle);
 }
 
 @media (min-width: 860px) {
-  .principles-grid {
+  .thinking-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

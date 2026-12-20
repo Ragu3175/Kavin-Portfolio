@@ -12,7 +12,7 @@ export const JourneySection: React.FC = () => {
     <section id="journey" className="section" aria-labelledby="journey-heading">
       <div className="container">
         <SectionHeader
-          number="07"
+          number="06"
           eyebrow="Background & Foundations"
           headingId="journey-heading"
           title={

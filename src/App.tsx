@@ -3,7 +3,6 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { JourneySection } from './components/JourneySection';
-import { LogicPlaygroundSection } from './components/LogicPlaygroundSection';
 import { Navbar } from './components/Navbar';
 import { PrinciplesSection } from './components/PrinciplesSection';
 import { ProductionSection } from './components/ProductionSection';
@@ -39,7 +38,6 @@ export function App() {
         <SelectedWorkSection />
         <ProductionSection />
         <ToolkitSection />
-        <LogicPlaygroundSection />
         <JourneySection />
         <ContactSection onOpenResume={() => setResumeOpen(true)} />
       </main>

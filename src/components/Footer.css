@@ -53,11 +53,15 @@
   background-color: var(--bg-surface);
   color: var(--text-secondary);
   transition:
-    color var(--duration-fast) var(--ease-editorial),
-    border-color var(--duration-fast) var(--ease-editorial);
+    color 200ms var(--ease-editorial),
+    border-color 200ms var(--ease-editorial),
+    background-color 200ms var(--ease-editorial),
+    transform 200ms var(--ease-editorial);
 }
 
 .footer__social-link:hover {
   color: var(--text-primary);
-  border-color: var(--accent-border);
+  border-color: var(--accent-primary);
+  background-color: var(--surface-elevated);
+  transform: translateY(-2px);
 }

@@ -130,12 +130,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
     <section id="contact" className="section" aria-labelledby="contact-heading">
       <div className="container">
         <SectionHeader
-          number="08"
+          number="07"
           eyebrow="Connect"
           headingId="contact-heading"
           title={
             <>
-              Let&apos;s Build <span className="editorial-serif">Something</span>
+              Get in <span className="editorial-serif">Touch</span>
             </>
           }
           subtitle="Open to Java Backend Developer and Software Engineer opportunities, technical conversations, and collaborative problem solving."

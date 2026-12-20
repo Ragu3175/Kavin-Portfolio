@@ -4,7 +4,8 @@
 }
 
 .case-study {
-  padding: clamp(1.35rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  min-width: 0;
 }
 
 .case-study:hover {
@@ -24,6 +25,7 @@
   display: grid;
   gap: 0.6rem;
   max-width: 40rem;
+  min-width: 0;
 }
 
 .case-study__eyebrow-row {
@@ -40,9 +42,9 @@
   text-transform: uppercase;
   padding: 0.22rem 0.6rem;
   border-radius: var(--radius-pill);
-  background-color: var(--accent-soft);
-  color: var(--accent);
-  border: 1px solid var(--accent-border);
+  background-color: var(--accent-cyan-soft);
+  color: var(--accent-cyan);
+  border: 1px solid var(--accent-cyan-border);
 }
 
 .case-study__stack {
@@ -116,6 +118,7 @@
   display: grid;
   gap: 1.35rem;
   align-content: start;
+  min-width: 0;
 }
 
 .case-study__block {
@@ -165,9 +168,10 @@
   display: grid;
   gap: 1rem;
   align-content: start;
+  min-width: 0;
   padding: 1.25rem;
   border-radius: var(--radius-md);
-  background-color: var(--bg-main);
+  background: var(--project-violet-wash);
   border: 1px solid var(--border-subtle);
 }
 
@@ -198,14 +202,17 @@
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-surface);
   transition:
-    border-color var(--duration-fast) var(--ease-editorial),
-    background-color var(--duration-fast) var(--ease-editorial),
-    transform var(--duration-fast) var(--ease-editorial);
+    border-color 200ms var(--ease-editorial),
+    background-color 200ms var(--ease-editorial),
+    box-shadow 200ms var(--ease-editorial),
+    transform 200ms var(--ease-editorial);
 }
 
 .arch-node:hover {
-  border-color: var(--accent-border);
-  transform: translateX(2px);
+  border-color: var(--accent-primary);
+  background-color: var(--surface-elevated);
+  box-shadow: var(--shadow-subtle);
+  transform: translateY(-2px);
 }
 
 .arch-node.is-active {
@@ -278,6 +285,7 @@
 .case-study__link-note {
   font-size: 0.78rem;
   color: var(--text-tertiary);
+  overflow-wrap: anywhere;
 }
 
 .case-study__link-note code {

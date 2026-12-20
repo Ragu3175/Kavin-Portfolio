@@ -117,36 +117,6 @@ export const ShieldCheckIcon: React.FC<IconProps> = ({ size = 20, className }) =
   </svg>
 );
 
-export const PlayIcon: React.FC<IconProps> = ({ size = 15, className }) => (
-  <svg {...baseProps(size, className)}>
-    <polygon points="6 4 20 12 6 20 6 4" />
-  </svg>
-);
-
-export const PauseIcon: React.FC<IconProps> = ({ size = 15, className }) => (
-  <svg {...baseProps(size, className)}>
-    <rect x="6" y="4" width="4" height="16" />
-    <rect x="14" y="4" width="4" height="16" />
-  </svg>
-);
-
-export const RotateCcwIcon: React.FC<IconProps> = ({ size = 15, className }) => (
-  <svg {...baseProps(size, className)}>
-    <path d="M3 2v6h6" />
-    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L3 8" />
-  </svg>
-);
-
-export const ShuffleIcon: React.FC<IconProps> = ({ size = 15, className }) => (
-  <svg {...baseProps(size, className)}>
-    <polyline points="16 3 21 3 21 8" />
-    <line x1="4" y1="20" x2="21" y2="3" />
-    <polyline points="21 16 21 21 16 21" />
-    <line x1="15" y1="15" x2="21" y2="21" />
-    <line x1="4" y1="4" x2="9" y2="9" />
-  </svg>
-);
-
 export const CopyIcon: React.FC<IconProps> = ({ size = 15, className }) => (
   <svg {...baseProps(size, className)}>
     <rect x="9" y="9" width="13" height="13" rx="2" />

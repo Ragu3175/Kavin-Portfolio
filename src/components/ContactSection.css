@@ -7,9 +7,10 @@
 
 .contact-channels,
 .contact-form {
-  padding: clamp(1.35rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
   display: grid;
   gap: 1.35rem;
+  min-width: 0;
 }
 
 .contact-channels__title,
@@ -92,6 +93,7 @@
 .channel-item__pending {
   font-size: 0.84rem;
   color: var(--text-secondary);
+  overflow-wrap: anywhere;
 }
 
 .channel-item__pending code {
@@ -159,8 +161,8 @@
 }
 
 .contact-form__status--error {
-  border-color: rgba(168, 74, 74, 0.45);
-  background-color: rgba(168, 74, 74, 0.08);
+  border-color: var(--status-error-border);
+  background-color: var(--status-error-bg);
 }
 
 .contact-form__status--pending,
@@ -170,14 +172,21 @@
 }
 
 .contact-form__status--submitted {
-  border-color: rgba(78, 122, 101, 0.45);
-  background-color: var(--status-available-soft);
+  border-color: var(--status-success-border);
+  background-color: var(--status-success-bg);
 }
 
 .contact-form__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
+}
+
+@media (max-width: 540px) {
+  .contact-form__actions .btn {
+    width: 100%;
+    min-height: 44px;
+  }
 }
 
 @media (min-width: 880px) {

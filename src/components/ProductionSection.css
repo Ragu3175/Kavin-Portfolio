@@ -4,9 +4,10 @@
 }
 
 .production-summary {
-  padding: clamp(1.35rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
   display: grid;
   gap: 1.25rem;
+  min-width: 0;
 }
 
 .production-summary__top {
@@ -68,7 +69,7 @@
 
 .production-resp-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 0.6rem 1.25rem;
 }
 
@@ -90,9 +91,10 @@
 
 /* Interactive Incident Lifecycle */
 .lifecycle-panel {
-  padding: clamp(1.35rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
   display: grid;
   gap: 1.25rem;
+  min-width: 0;
 }
 
 .lifecycle-panel__title {
@@ -118,20 +120,25 @@
   display: flex;
   align-items: center;
   gap: 0.7rem;
+  min-width: 0;
+  min-height: 44px;
   padding: 0.85rem 1rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-main);
   text-align: left;
   transition:
-    border-color var(--duration-fast) var(--ease-editorial),
-    background-color var(--duration-fast) var(--ease-editorial),
-    transform var(--duration-fast) var(--ease-editorial);
+    border-color 200ms var(--ease-editorial),
+    background-color 200ms var(--ease-editorial),
+    box-shadow 200ms var(--ease-editorial),
+    transform 200ms var(--ease-editorial);
 }
 
 .lifecycle-step:hover {
-  border-color: var(--accent-border);
-  transform: translateY(-1px);
+  border-color: var(--accent-primary);
+  background-color: var(--surface-elevated);
+  box-shadow: var(--shadow-subtle);
+  transform: translateY(-2px);
 }
 
 .lifecycle-step.is-passed {
@@ -174,7 +181,7 @@
 
 .lifecycle-rail__fill {
   height: 100%;
-  background-color: var(--accent);
+  background: var(--cta-gradient);
   border-radius: var(--radius-pill);
   transition: width var(--duration-base) var(--ease-editorial);
 }
@@ -250,14 +257,14 @@
   transform: none;
 }
 
-@media (min-width: 720px) {
+@media (min-width: 640px) {
   .lifecycle-steps {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1024px) {
   .lifecycle-steps {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

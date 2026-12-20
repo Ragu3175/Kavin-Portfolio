@@ -9,12 +9,14 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.15rem;
+  min-width: 0;
 }
 
 .toolkit-group {
-  padding: 1.35rem;
+  padding: clamp(1.15rem, 2.5vw, 1.35rem);
   display: grid;
   gap: 0.9rem;
+  min-width: 0;
 }
 
 .toolkit-group__head {
@@ -79,6 +81,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.48rem;
+  min-height: 38px;
   padding: 0.45rem 0.78rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
@@ -87,14 +90,18 @@
   font-weight: 500;
   color: var(--text-primary);
   transition:
-    border-color var(--duration-fast) var(--ease-editorial),
-    background-color var(--duration-fast) var(--ease-editorial),
-    transform var(--duration-fast) var(--ease-editorial);
+    border-color 200ms var(--ease-editorial),
+    background-color 200ms var(--ease-editorial),
+    color 200ms var(--ease-editorial),
+    box-shadow 200ms var(--ease-editorial),
+    transform 200ms var(--ease-editorial);
 }
 
 .toolkit-node:hover {
-  border-color: var(--accent-border);
-  transform: translateY(-1px);
+  border-color: var(--accent-primary);
+  background-color: var(--surface-elevated);
+  box-shadow: var(--shadow-subtle);
+  transform: translateY(-2px);
 }
 
 .toolkit-node__dot {
@@ -102,7 +109,14 @@
   height: 6px;
   border-radius: 50%;
   background-color: var(--border-strong);
-  transition: background-color var(--duration-fast) var(--ease-editorial);
+  transition:
+    background-color 200ms var(--ease-editorial),
+    transform 200ms var(--ease-editorial);
+}
+
+.toolkit-node:hover .toolkit-node__dot {
+  background-color: var(--accent-primary);
+  transform: scale(1.2);
 }
 
 .toolkit-node.is-selected {
@@ -116,10 +130,12 @@
 
 /* Inspector Panel */
 .toolkit-inspector {
-  padding: 1.5rem;
+  padding: clamp(1.25rem, 2.5vw, 1.5rem);
   display: grid;
   gap: 0.95rem;
+  min-width: 0;
   border-color: var(--accent-border);
+  background: var(--project-violet-wash);
 }
 
 .toolkit-inspector__eyebrow {
@@ -138,9 +154,9 @@
 .toolkit-inspector__badge {
   padding: 0.2rem 0.55rem;
   border-radius: var(--radius-pill);
-  background-color: var(--accent-soft);
-  color: var(--accent);
-  border: 1px solid var(--accent-border);
+  background-color: var(--accent-cyan-soft);
+  color: var(--accent-cyan);
+  border: 1px solid var(--accent-cyan-border);
 }
 
 .toolkit-inspector__name {

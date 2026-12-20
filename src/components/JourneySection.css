@@ -7,9 +7,10 @@
 
 .journey-timeline-card,
 .journey-languages-card {
-  padding: clamp(1.35rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
   display: grid;
   gap: 1.25rem;
+  min-width: 0;
 }
 
 .journey-card__heading {
@@ -56,6 +57,7 @@
 .journey-item__content {
   display: grid;
   gap: 0.3rem;
+  min-width: 0;
 }
 
 .journey-item__meta {

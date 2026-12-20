@@ -5,15 +5,15 @@
   background-color: var(--backdrop);
   display: grid;
   place-items: center;
-  padding: 1.25rem;
+  padding: clamp(0.75rem, 3vw, 1.25rem);
 }
 
 .resume-modal {
   width: 100%;
   max-width: 780px;
-  max-height: 90vh;
+  max-height: 90dvh;
   overflow-y: auto;
-  padding: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(1.05rem, 3vw, 2rem);
   box-shadow: var(--shadow-modal);
   display: grid;
   gap: 1.15rem;

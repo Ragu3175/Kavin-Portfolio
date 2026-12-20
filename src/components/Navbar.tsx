@@ -37,11 +37,17 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   useEffect(() => {
     if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMobileOpen(false);
     };
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = prevOverflow;
+    };
   }, [mobileOpen]);
 
   const handleLinkClick = () => {
@@ -146,7 +152,14 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Backdrop + Drawer */}
+      {mobileOpen && (
+        <div
+          className="navbar__mobile-backdrop"
+          aria-hidden="true"
+          onClick={() => setMobileOpen(false)}
+        />
+      )}
       <div
         id="mobile-navigation-drawer"
         className={`navbar__mobile-drawer ${mobileOpen ? 'is-open' : ''}`}
