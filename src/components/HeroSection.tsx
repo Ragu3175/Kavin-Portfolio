@@ -39,9 +39,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
                 </li>
               ))}
             </ul>
+            <p className="hero__tech-inline" aria-label="Core focus technologies">
+              {identity.techSummary.join(' · ')}
+            </p>
           </div>
 
-          <p className="hero__intro hero-stagger hero-stagger-4">{identity.shortIntro}</p>
+          <p className="hero__intro hero__intro--desktop hero-stagger hero-stagger-4">
+            {identity.shortIntro}
+          </p>
+          <p className="hero__intro hero__intro--mobile hero-stagger hero-stagger-4">
+            {identity.mobileIntro}
+          </p>
 
           <div className="hero__actions hero-stagger hero-stagger-5">
             {links.resumeUrl ? (
@@ -69,7 +77,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
               </a>
             )}
 
-            <a href="#selected-work" className="btn btn--secondary">
+            <a href="#selected-work" className="btn btn--secondary hero__work-btn">
               <span>Selected Work</span>
               <ArrowUpRightIcon size={14} />
             </a>
@@ -135,6 +143,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
               </div>
             )}
           </figure>
+          <div className="hero__scrim" aria-hidden="true" />
         </div>
       </div>
     </section>

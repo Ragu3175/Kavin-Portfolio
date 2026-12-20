@@ -87,6 +87,8 @@ export const PROFILE_CONFIG = {
     techSummary: ['Java', 'Spring Boot', 'REST APIs', 'SQL'],
     shortIntro:
       'Software engineer focused on Java backend development, relational data modeling, and calm production problem-solving—combining hands-on production support discipline with full-stack Java engineering.',
+    mobileIntro:
+      'Java backend developer focused on building reliable applications with Java, Spring Boot and SQL, with hands-on production support experience.',
     /**
      * Drop a real portrait image in `public/` (e.g. `/kavin-portrait.jpg`)
      * and set `photoUrl: '/kavin-portrait.jpg'` to replace the placeholder seamlessly.
